@@ -1,0 +1,7 @@
+numpy
+pandas
+matplotlib
+# Only for the distance-decay figure (make_plots.py --figures 5):
+geopandas
+seaborn
+scipy
