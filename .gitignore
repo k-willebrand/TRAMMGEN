@@ -1,6 +1,14 @@
 # macOS
 .DS_Store
 
+# Generated scenarios are large; archive them on Zenodo instead of committing them.
+# The WEAP streamflow results are small and are tracked.
+outputs/*
+!outputs/.gitkeep
+!outputs/WEAP_gcm/
+!outputs/WEAP_stationary/
+!outputs/WEAP_transient/
+
 # Python
 __pycache__/
 *.pyc

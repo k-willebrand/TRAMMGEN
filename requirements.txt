@@ -1,7 +1,6 @@
 numpy
 pandas
 matplotlib
-# Only for the distance-decay figure (make_plots.py --figures 5):
-geopandas
-seaborn
 scipy
+# Only for Figure 7 (site-pair correlation vs distance):
+geopandas

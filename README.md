@@ -40,7 +40,7 @@ TRAMMGEN/
 ## Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/k-willebrand/TRAMMGEN.git
 cd TRAMMGEN
 pip install -r requirements.txt
 ```
