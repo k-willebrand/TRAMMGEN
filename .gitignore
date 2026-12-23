@@ -1,10 +1,6 @@
 # macOS
 .DS_Store
 
-# Generated scenarios are large; archive them on Zenodo instead of committing them
-outputs/*
-!outputs/.gitkeep
-
 # Python
 __pycache__/
 *.pyc

@@ -33,7 +33,7 @@ TRAMMGEN/
 │   ├── hist/              # observed weekly temperature and precipitation, 1979-2019
 │   ├── gcm/               # weekly GCM series for each model and SSP
 │   └── shp/               # WEAP node shapefile (one diagnostic figure only)
-├── outputs/               # generated scenarios
+├── outputs/               # generated scenarios, plus previously simulated WEAP streamflow results
 └── plots/                 # generated figures
 ```
 
@@ -72,7 +72,7 @@ To recreate the manuscript figures comparing the GCMs and the generated scenario
 python codes/make_plots.py
 ```
 
-The figures are saved to `plots/`. This step isn't needed to generate the scenarios.
+This saves manuscript Figures 3–9 to `plots/`. The streamflow panels (Figure 3c and Figure 9) use the `outputs/` folder's previously simulated WEAP streamflow results for the stationary, GCM and transient scenarios in the upper Maipo Basin (`outputs/WEAP_stationary/`, `outputs/WEAP_gcm/` and `outputs/WEAP_transient/`). This step isn't needed to generate the scenarios.
 
 ## Applying TRAMMGEN to Another Basin
 
@@ -80,7 +80,7 @@ The figures are saved to `plots/`. This step isn't needed to generate the scenar
 2. In `codes/config.py`, update the file names, the list of GCMs and SSPs, the baseline years, and the period to generate.
 3. Run step 3 of the workflow (and step 4 if you want the figures).
 
-The shapefile in `data/shp/` is only used for one diagnostic figure, so you can leave it out.
+The shapefile in `data/shp/` and the WEAP results in `outputs/WEAP_*/` are only used for figures, so you can leave them out.
 
 ## Contact
 

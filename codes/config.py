@@ -8,10 +8,10 @@ run anywhere:
       codes/     knn_transient.py (generator), make_plots.py (figures), config.py
       data/      all input files (see README)
       outputs/   generated scenarios (written by knn_transient.py):
-                 stationary/, transient/, scenario_manifest.csv
+                 stationary/, transient/, scenario_manifest.csv;
+                 and the WEAP streamflow results: WEAP_gcm/, WEAP_transient/, WEAP_stationary/
       plots/     manuscript figures (written by make_plots.py)
 """
-import re
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +34,16 @@ REFERENCE_YEARS = (1979, 2019)
 
 # Weekly GCM series: Tprom_semanal_{model}_{ssp}.csv and PP_semanal_{model}_{ssp}.csv
 GCM_DIR = DATA_DIR / "gcm"
+
+# WEAP streamflow results (Figures 3c and 9): weekly WEAP exports, one CSV per node,
+# for the GCM-forced, transient-scenario and stationary-scenario runs. The 1979-2019
+# rows of the stationary runs are the historical reference run.
+WEAP_DIRS         = {"gcm":        OUTPUT_DIR / "WEAP_gcm",
+                     "transient":  OUTPUT_DIR / "WEAP_transient",
+                     "stationary": OUTPUT_DIR / "WEAP_stationary"}
+FLOW_NODE         = "Maipo_Las_Hualtatas"                     # Figure 9
+TOTAL_FLOW_NODES  = ["Maipo_Las_Hualtatas", "Volcan",          # Figure 3c: summed
+                     "Colorado_before_Maipo", "Intermediate_Basins_BOQ-MAS-MAN"]
 
 # WEAP node shapefile (only needed for the distance-decay figure)
 SHP_DIR       = DATA_DIR / "shp"
@@ -74,19 +84,11 @@ STD_RATIO_CAP     = 5.0
 STD_RATIO_FLOOR   = 0.2
 
 # ============================================================
-# File-name patterns
+# Figure settings (make_plots.py)
 # ============================================================
-GCM_TEMP_RE   = re.compile(r"^Tprom_semanal_(.+?)_(ssp\d+)\.csv$", re.IGNORECASE)
-GCM_PRECIP_RE = re.compile(r"^PP_semanal_(.+?)_(ssp\d+)\.csv$", re.IGNORECASE)
-KNN_TEMP_RE   = re.compile(r"^temp_transient_(.+?)_(ssp\d+)_scen(\d+)_\d+_\d+\.csv$",   re.IGNORECASE)
-KNN_PRECIP_RE = re.compile(r"^precip_transient_(.+?)_(ssp\d+)_scen(\d+)_\d+_\d+\.csv$", re.IGNORECASE)
-
-# ============================================================
-# Figure settings
-# ============================================================
-PERIODS = [
-    ("Start (2020-2040)", 2020, 2040),
-    ("Mid (2050-2070)",   2050, 2070),
-    ("End (2080-2100)",   2080, 2100),
-]
-N_KNN_SCENARIOS_FOR_PLOTS = N_REPLICATES_PER_COMBO  # transient replicates per GCM/SSP shown in figures
+REF_PERIOD        = (1979, 2020)   # historical reference: the whole observed file (it runs to week 18 of 2020)
+STATIONARY_PERIOD = (2020, 2099)   # generated part of the stationary series
+NEAR_TERM         = (2020, 2040)
+END_OF_CENTURY    = (2080, 2100)
+ROLLING_YEARS     = 20             # moving-average window for Figure 3
+MAX_LAG           = 10             # autocorrelation lags (weeks) for Figure 6
