@@ -42,6 +42,7 @@ WEAP_DIRS         = {"gcm":        OUTPUT_DIR / "WEAP_gcm",
                      "transient":  OUTPUT_DIR / "WEAP_transient",
                      "stationary": OUTPUT_DIR / "WEAP_stationary"}
 FLOW_NODE         = "Maipo_Las_Hualtatas"                     # Figure 9
+WEAP_REF_PERIOD   = (1980, 2019)   # WEAP runs start in week 12 of 1979; that first partial year is spin-up
 TOTAL_FLOW_NODES  = ["Maipo_Las_Hualtatas", "Volcan",          # Figure 3c: summed
                      "Colorado_before_Maipo", "Intermediate_Basins_BOQ-MAS-MAN"]
 

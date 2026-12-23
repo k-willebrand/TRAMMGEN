@@ -38,7 +38,7 @@ from matplotlib.patches import Patch
 sys.path.insert(0, str(Path(__file__).resolve().parent) if "__file__" in globals() else "codes")
 from config import (
     REFERENCE_TEMP_FILE, REFERENCE_PRECIP_FILE, GCM_DIR, STATIONARY_DIR, TRANSIENT_DIR, PLOT_DIR,
-    NODES_SHP, SITE_ID_FIELD, WEAP_DIRS, FLOW_NODE, TOTAL_FLOW_NODES,
+    NODES_SHP, SITE_ID_FIELD, WEAP_DIRS, FLOW_NODE, TOTAL_FLOW_NODES, WEAP_REF_PERIOD,
     MODELS, EXPERIMENTS, N_REPLICATES_PER_COMBO, N_STATIONARY_TOTAL,
     REF_PERIOD, BASELINE_START, BASELINE_END, STATIONARY_PERIOD, NEAR_TERM, END_OF_CENTURY,
     ROLLING_YEARS, MAX_LAG,
@@ -244,8 +244,9 @@ def panel_letter(ax, letter):
     ax.text(-0.06, 1.04, letter, transform=ax.transAxes, fontsize=13, fontweight="bold", va="bottom")
 
 
-def grouped_boxplot(ax, series):
-    """series: list of (label, color, DataFrame with 'month' and the value column, value column)."""
+def grouped_boxplot(ax, series, whis=1.5):
+    """series: list of (label, color, DataFrame with 'month' and the value column, value column).
+    whis: matplotlib whisker rule (1.5 = 1.5 x IQR; (0, 100) = minimum to maximum)."""
     n = len(series)
     width = 0.8 / n
     handles = []
@@ -253,7 +254,7 @@ def grouped_boxplot(ax, series):
         data = [df.loc[df["month"] == m, col].dropna().to_numpy() for m in range(1, 13)]
         pos = np.arange(1, 13) + (i - (n - 1) / 2) * width
         bp = ax.boxplot(data, positions=pos, widths=width * 0.85, showfliers=False,
-                        patch_artist=True, manage_ticks=False)
+                        patch_artist=True, manage_ticks=False, whis=whis)
         for box in bp["boxes"]:
             box.set(facecolor=color, edgecolor="black", linewidth=0.8)
         for med in bp["medians"]:
@@ -492,7 +493,7 @@ fig.legend(handles=h, loc="outside upper center", ncol=3, frameon=False)
 save(fig, "fig8_tp_correlation.png")
 
 
-#%% Figure 9: weekly WEAP streamflow at Rio Maipo at Las Hualtatas by month
+#%% Figure 9: weekly WEAP streamflow at Rio Maipo at Las Hualtatas by month (whiskers: min to max)
 if not {"gcm", "transient"} <= set(W):
     print("Figure 9: no WEAP results in outputs/WEAP_*/; skipped")
 else:
@@ -501,17 +502,19 @@ else:
     fig, axes = plt.subplots(n_rows, 1, figsize=(10, 3.6 * n_rows), sharey=True, constrained_layout=True)
     first = 0
     if has_stat:
-        # Historical reference run: the 1979-2019 rows, identical in every stationary run
+        # Historical reference run: the 1980-2019 rows, identical in every stationary run
         S = W["stationary"]
-        m = (S["years"] >= BASELINE_START) & (S["years"] <= BASELINE_END)
+        m = (S["years"] >= WEAP_REF_PERIOD[0]) & (S["years"] <= WEAP_REF_PERIOD[1])
         ref = pd.DataFrame({"month": week_to_month(S["years"][m], S["weeks"][m]), "Q": S["flow"][m][:, 0]})
         grouped_boxplot(axes[0], [("Reference (historical)", COLORS["ref"], ref, "Q"),
-                                  ("Stationary k-NN", COLORS["stat"], weap_monthly(S, STATIONARY_PERIOD), "Q")])
+                                  ("Stationary k-NN", COLORS["stat"], weap_monthly(S, STATIONARY_PERIOD), "Q")],
+                        whis=(0, 100))
         print(f"Figure 9: {S['flow'].shape[1]} stationary WEAP runs")
         first = 1
     for ax, period, title in [(axes[first], NEAR_TERM, NEAR_LABEL), (axes[first + 1], END_OF_CENTURY, END_LABEL)]:
         grouped_boxplot(ax, [("GCM (downscaled)", COLORS["gcm"], weap_monthly(W["gcm"], period), "Q"),
-                             ("Transient", COLORS["trans"], weap_monthly(W["transient"], period), "Q")])
+                             ("Transient", COLORS["trans"], weap_monthly(W["transient"], period), "Q")],
+                        whis=(0, 100))
         ax.set_title(title)
     for ax, letter in zip(axes, "abc"):
         ax.set_ylabel("Streamflow (m\u00b3/s)")
