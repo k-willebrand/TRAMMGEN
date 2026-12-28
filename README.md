@@ -1,10 +1,10 @@
-# TRAMMGEN
+# TRAMM-GEN
 
-**TRA**nsient **M**ulti-site, **M**ulti-variable weather **GEN**erator
+**TRA**nsient **M**ulti-site, **M**ultivariate weather **GEN**erator
 
 This repository contains the code for the manuscript:
 
-**"A stochastic weather generator for multisite, multivariate climate scenarios with transient climate change"** (in preparation)
+**"TRAMM-GEN: A transient, multisite, multivariate stochastic weather generator for climate change scenarios"** (in preparation)
 
 **Authors:** Keani Willebrand<sup>a</sup>, Mofan Zhang<sup>a</sup>, Sebastián Vicuña<sup>b,c</sup>, Jorge Gironás<sup>b,c,d</sup>, Sarah Fletcher<sup>a,e,*</sup>
 
@@ -17,7 +17,7 @@ This repository contains the code for the manuscript:
 
 ## Overview
 
-TRAMMGEN is a stochastic weather generator that couples k-nearest-neighbor (k-NN) resampling with a transient climate perturbation module derived from an ensemble of global climate models (GCMs). The k-NN component resamples historical observations to produce spatially coherent, multivariate weekly temperature and precipitation sequences. The perturbation module applies time-evolving changes in the mean and variability of these sequences from CMIP6 projections under multiple SSPs. Together they produce transient, multisite climate scenarios.
+TRAMM-GEN is a stochastic weather generator that couples k-nearest-neighbor (k-NN) resampling with a transient climate perturbation module derived from an ensemble of global climate models (GCMs). The k-NN component resamples historical observations to produce spatially coherent, multivariate weekly temperature and precipitation sequences. The perturbation module applies time-evolving changes in the mean and variability of these sequences from CMIP6 projections under multiple SSPs. Together they produce transient, multisite climate scenarios.
 
 This repository demonstrates the approach for the upper Maipo Basin in Central Chile. It uses 9 CMIP6 GCMs, 4 SSPs and 3 stochastic replicates per GCM/SSP, for 108 scenarios in total.
 
@@ -74,7 +74,7 @@ python codes/make_plots.py
 
 This saves manuscript Figures 3–9 to `plots/`. The streamflow panels (Figure 3c and Figure 9) use the `outputs/` folder's previously simulated WEAP streamflow results for the stationary, GCM and transient scenarios in the upper Maipo Basin (`outputs/WEAP_stationary/`, `outputs/WEAP_gcm/` and `outputs/WEAP_transient/`). This step isn't needed to generate the scenarios.
 
-## Applying TRAMMGEN to Another Basin
+## Applying TRAMM-GEN to Another Basin
 
 1. Replace the files in `data/hist/` with your own weekly observations, and the files in `data/gcm/` with GCM series for the same sites. Each file needs the columns `year, week` (52 weeks per year), followed by one column per site in the same order in every file.
 2. In `codes/config.py`, update the file names, the list of GCMs and SSPs, the baseline years, and the period to generate.
